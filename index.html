@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chanuka Wasundara — UI/UX Designer & Entry-Level QA</title>
+<meta name="description" content="Detail-oriented UI/UX Designer with 3+ years of experience designing user-centered web and mobile applications. Based in Sri Lanka, available worldwide.">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg:      '#060810',
+          bg2:     '#0a0d17',
+          surface: '#0f1525',
+          s2:      '#141b2e',
+          accent:  '#00e5c0',
+          purple:  '#7b5fff',
+          red:     '#ff6b6b',
+          gold:    '#ffd166',
+          text:    '#eef2ff',
+          muted:   '#5a6480',
+          muted2:  '#8892b0',
+        },
+        fontFamily: {
+          display: ['Bebas Neue', 'sans-serif'],
+          syne:    ['Syne', 'sans-serif'],
+          body:    ['DM Sans', 'sans-serif'],
+        },
+        animation: {
+          'float':        'float 8s ease-in-out infinite',
+          'float-slow':   'float 12s ease-in-out infinite reverse',
+          'blink':        'blink 1.5s ease infinite',
+          'blink-fast':   'blink 0.8s ease infinite',
+          'scroll-dot':   'scrollDot 2s ease infinite',
+          'spin-slow':    'spin 20s linear infinite',
+          'spin-rev':     'spin 15s linear infinite reverse',
+          'marquee':      'marquee 28s linear infinite',
+          'pulse-glow':   'pulseGlow 3s ease-in-out infinite',
+          'fade-up':      'fadeUp 0.7s ease both',
+        },
+        keyframes: {
+          float:      { '0%,100%': {transform:'translate(0,0) scale(1)'}, '33%': {transform:'translate(30px,-20px) scale(1.05)'}, '66%': {transform:'translate(-20px,30px) scale(0.95)'} },
+          blink:      { '0%,100%': {opacity:'1'}, '50%': {opacity:'0.1'} },
+          scrollDot:  { '0%,100%': {transform:'translateY(0)',opacity:'1'}, '80%': {transform:'translateY(12px)',opacity:'0'} },
+          marquee:    { '0%': {transform:'translateX(0)'}, '100%': {transform:'translateX(-50%)'} },
+          pulseGlow:  { '0%,100%': {opacity:'0.6',transform:'scale(1)'}, '50%': {opacity:'1',transform:'scale(1.03)'} },
+          fadeUp:     { 'from': {opacity:'0',transform:'translateY(28px)'}, 'to': {opacity:'1',transform:'translateY(0)'} },
+        },
+        backgroundImage: {
+          'grid-dots': "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
+        },
+        backgroundSize: {
+          'dots-40': '40px 40px',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+  /* Base */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: #060810; color: #eef2ff; font-family: 'DM Sans', sans-serif; overflow-x: hidden; cursor: none; -webkit-font-smoothing: antialiased; }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* Custom cursor */
+  #cursor { width: 10px; height: 10px; background: #00e5c0; border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .18s, height .18s, background .18s; mix-blend-mode: difference; }
+  #cursor-ring { width: 38px; height: 38px; border: 1.5px solid rgba(0,229,192,0.5); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .18s cubic-bezier(.16,1,.3,1); }
+  #cursor.hovered { width: 18px; height: 18px; }
+  #cursor-ring.hovered { width: 54px; height: 54px; border-color: #00e5c0; background: rgba(0,229,192,0.05); }
+
+  /* Nav active */
+  .nav-link.active { color: #00e5c0 !important; }
+  .nav-link.active::after { width: 100% !important; }
+
+  /* Section reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.from-left { transform: translateX(-30px); }
+  .reveal.from-right { transform: translateX(30px); }
+  .reveal.visible { opacity: 1 !important; transform: translate(0,0) !important; }
+
+  /* Glow orb */
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+
+  /* Grid dots bg */
+  .dots-bg { background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 40px 40px; }
+
+  /* Gradient text */
+  .grad-text { background: linear-gradient(135deg, #00e5c0, #7b5fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Stroke text */
+  .stroke-text { color: transparent; -webkit-text-stroke: 1.5px rgba(238,242,255,0.18); }
+
+  /* Card hover glow */
+  .card-glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,229,192,0.08), transparent 60%); transition: opacity .3s; pointer-events: none; border-radius: inherit; }
+  .proj-card:hover .card-glow { opacity: 1; }
+
+  /* Accent bar */
+  .accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 2.5px; background: linear-gradient(90deg, #00e5c0, #7b5fff); }
+
+  /* Tag colors */
+  .tag-ux { color: #00e5c0; background: rgba(0,229,192,0.08); border: 1px solid rgba(0,229,192,0.18); }
+  .tag-dev { color: #ffd166; background: rgba(255,209,102,0.08); border: 1px solid rgba(255,209,102,0.18); }
+  .tag-qa { color: #7b5fff; background: rgba(123,95,255,0.08); border: 1px solid rgba(123,95,255,0.18); }
+  .tag-android { color: #ff6b6b; background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.18); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #060810; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,229,192,0.25); border-radius: 3px; }
+
+  /* Mobile menu anim */
+  .mob-link { opacity: 0; transform: translateY(20px); animation: fadeUp .4s ease forwards; }
+
+  /* Skill bar fill */
+  .skill-bar-fill { transition: width 1.2s cubic-bezier(.16,1,.3,1); }
+
+  /* Exp active */
+  .exp-item.active { border-color: rgba(0,229,192,0.35) !important; background: rgba(0,229,192,0.04) !important; }
+  .exp-item.active .exp-dot { background: #00e5c0; box-shadow: 0 0 10px #00e5c0; }
+  .exp-item.active::before { transform: scaleY(1) !important; }
+
+  /* Filter hidden */
+  .proj-card.hidden { display: none; }
+
+  /* Flip card (for certifications) */
+  .cert-card { transition: border-color .3s, transform .3s; }
+  .cert-card:hover { border-color: rgba(0,229,192,0.25) !important; transform: translateX(6px); }
+
+  /* Social icon buttons */
+  .social-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #8892b0;
+    transition: all 0.25s;
+  }
+  .social-icon-btn:hover { border-color: #00e5c0; color: #00e5c0; background: rgba(0,229,192,0.08); transform: translateY(-3px); }
+
+  /* Mobile responsive helpers */
+  @media (max-width: 768px) {
+    .hero-socials-col { display: none; }
+    .scroll-hint { display: none; }
+    section { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+    nav { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+    footer { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+  }
+
+  @media (max-width: 640px) {
+    .contact-grid { grid-template-columns: 1fr !important; }
+    .stats-row { gap: 1.5rem !important; }
+    .hero-ctas { flex-direction: column; gap: 0.75rem; }
+    .hero-ctas a { width: 100%; justify-content: center; }
+  }
+
+  /* Reference card */
+  .ref-card { transition: border-color .3s, transform .3s, box-shadow .3s; }
+  .ref-card:hover { border-color: rgba(0,229,192,0.3) !important; transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+
+  /* Social platform cards */
+  .platform-card { transition: border-color .3s, transform .3s, box-shadow .3s; }
+  .platform-card:hover { border-color: rgba(0,229,192,0.3) !important; transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+</style>
+</head>
+<body>
+
+<!-- ══ CURSOR ══════════════════════════════ -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══ NAV ════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-6 transition-all duration-500">
+  <a href="#home" class="font-display text-2xl tracking-widest text-accent cursor-none">CW</a>
+
+  <!-- Desktop links -->
+  <ul class="hidden md:flex items-center gap-10 list-none">
+    <li><a href="#about"      data-nav="about"      class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">About</a></li>
+    <li><a href="#skills"     data-nav="skills"     class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">Skills</a></li>
+    <li><a href="#experience" data-nav="experience" class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">Experience</a></li>
+    <li><a href="#projects"   data-nav="projects"   class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">Projects</a></li>
+    <li><a href="#education"  data-nav="education"  class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">Education</a></li>
+    <li><a href="#social"     data-nav="social"     class="nav-link font-syne text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-muted2 hover:text-accent transition-colors cursor-none relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1.5px] after:bg-accent after:transition-all hover:after:w-full">Work</a></li>
+    <li>
+      <a href="#contact" class="font-syne text-[0.72rem] font-bold tracking-[0.12em] uppercase bg-accent text-bg px-5 py-2.5 rounded-lg cursor-none transition-all hover:bg-[#00ffd5] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,229,192,0.35)]">
+        Hire Me
+      </a>
+    </li>
+  </ul>
+
+  <!-- Hamburger -->
+  <button id="hamburger" class="md:hidden flex flex-col gap-1.5 cursor-none z-50 p-1" aria-label="Menu">
+    <span class="ham-line block w-6 h-[2px] bg-text rounded transition-all duration-300"></span>
+    <span class="ham-line block w-6 h-[2px] bg-text rounded transition-all duration-300"></span>
+    <span class="ham-line block w-4 h-[2px] bg-text rounded transition-all duration-300"></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-bg/95 backdrop-blur-2xl flex-col items-center justify-center gap-8">
+  <a href="#about"      onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.05s">About</a>
+  <a href="#skills"     onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.1s">Skills</a>
+  <a href="#experience" onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.15s">Experience</a>
+  <a href="#projects"   onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.2s">Projects</a>
+  <a href="#education"  onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.25s">Education</a>
+  <a href="#social"     onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.28s">Work</a>
+  <a href="#contact"    onclick="closeMob()" class="mob-link font-display text-5xl tracking-widest text-text hover:text-accent transition-colors cursor-none" style="animation-delay:.3s">Contact</a>
+</div>
+
+<!-- ══ HERO ════════════════════════════════ -->
+<section id="home" class="relative min-h-screen flex items-center px-12 pt-28 pb-16 overflow-hidden">
+
+  <!-- Orbs -->
+  <div class="orb w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(0,229,192,0.1),transparent_70%)] -top-48 -right-32 animate-float"></div>
+  <div class="orb w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(123,95,255,0.12),transparent_70%)] -bottom-24 -left-32 animate-float-slow"></div>
+  <div class="orb w-[350px] h-[350px] bg-[radial-gradient(circle,rgba(255,107,107,0.07),transparent_70%)] top-1/2 left-1/3 animate-float" style="animation-delay:-5s"></div>
+
+  <!-- Grid dots -->
+  <div class="absolute inset-0 dots-bg opacity-100" style="mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%)"></div>
+
+  <div class="relative z-10 max-w-5xl w-full">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2.5 bg-accent/[0.07] border border-accent/20 text-accent font-syne text-[0.68rem] font-bold tracking-[0.22em] uppercase px-4 py-2 rounded-full mb-9 animate-fade-up">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_#00e5c0] animate-blink"></span>
+      Available for Opportunities
+    </div>
+
+    <!-- Name -->
+    <h1 class="font-display leading-[0.88] tracking-wide animate-fade-up" style="font-size:clamp(4rem,11vw,9rem);animation-delay:.08s">
+      CHANUKA<br>
+      <span class="stroke-text">WASUN<span class="text-accent" style="-webkit-text-fill-color:#00e5c0;-webkit-text-stroke:0">DARA</span></span>
+    </h1>
+
+    <!-- Role typewriter -->
+    <div class="flex items-center gap-4 mt-7 animate-fade-up" style="animation-delay:.16s">
+      <div class="w-10 h-px bg-accent/50"></div>
+      <p class="font-syne text-[0.9rem] font-medium text-muted2">
+        <span id="typewriter" class="text-accent font-bold"></span><span class="inline-block w-0.5 h-[1em] bg-accent ml-0.5 animate-blink-fast align-middle"></span>
+      </p>
+    </div>
+
+    <!-- Desc -->
+    <p class="mt-6 text-[1rem] leading-[1.85] text-text/55 max-w-[540px] animate-fade-up" style="animation-delay:.24s">
+      Detail-oriented designer crafting <span class="text-text/80 font-medium">user-centered experiences</span> for web and mobile.
+      Expert in Figma, prototyping, and AI-assisted development workflows.
+    </p>
+
+    <!-- CTAs -->
+    <div class="hero-ctas flex items-center gap-4 mt-10 animate-fade-up" style="animation-delay:.32s">
+      <a href="#projects" class="group inline-flex items-center gap-2.5 bg-accent text-bg font-syne font-bold text-[0.78rem] tracking-[0.1em] uppercase px-7 py-3.5 rounded-lg cursor-none transition-all hover:bg-[#00ffd5] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,229,192,0.4)] overflow-hidden relative">
+        <span class="relative z-10">View Work</span>
+        <span class="relative z-10 transition-transform group-hover:translate-x-1">↓</span>
+        <span class="absolute inset-0 bg-white/10 -translate-x-full skew-x-[-15deg] group-hover:translate-x-full transition-transform duration-500"></span>
+      </a>
+      <a href="#contact" class="group inline-flex items-center gap-2.5 border border-white/10 text-text font-syne font-bold text-[0.78rem] tracking-[0.1em] uppercase px-7 py-3.5 rounded-lg cursor-none transition-all hover:border-accent hover:text-accent hover:-translate-y-0.5 hover:bg-accent/5 overflow-hidden relative">
+        <span class="relative z-10">Get in Touch</span>
+        <span class="relative z-10 transition-transform group-hover:translate-x-1">→</span>
+        <span class="absolute inset-0 bg-white/5 -translate-x-full skew-x-[-15deg] group-hover:translate-x-full transition-transform duration-500"></span>
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row flex gap-12 mt-14 pt-8 border-t border-white/[0.06] animate-fade-up flex-wrap" style="animation-delay:.4s">
+      <div>
+        <div class="font-display text-[2.4rem] text-accent leading-none" data-count="20" data-suffix="+">0</div>
+        <div class="font-syne text-[0.65rem] font-semibold tracking-[0.08em] uppercase text-muted mt-1">Case Studies</div>
+      </div>
+      <div>
+        <div class="font-display text-[2.4rem] text-accent leading-none" data-count="3" data-suffix="+">0</div>
+        <div class="font-syne text-[0.65rem] font-semibold tracking-[0.08em] uppercase text-muted mt-1">Years Exp.</div>
+      </div>
+      <div>
+        <div class="font-display text-[2.4rem] text-accent leading-none" data-count="12" data-suffix="+">0</div>
+        <div class="font-syne text-[0.65rem] font-semibold tracking-[0.08em] uppercase text-muted mt-1">Projects</div>
+      </div>
+      <div>
+        <div class="font-display text-[2.4rem] text-accent leading-none" data-count="2" data-suffix="">0</div>
+        <div class="font-syne text-[0.65rem] font-semibold tracking-[0.08em] uppercase text-muted mt-1">Certs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social column -->
+  <div class="hero-socials-col absolute right-12 bottom-14 z-10 flex flex-col items-center gap-3 animate-fade-up" style="animation-delay:.5s">
+    <div class="after:content-[''] after:block after:w-px after:h-14 after:bg-gradient-to-b after:from-white/10 after:to-transparent after:mt-3">
+      <a href="mailto:chanukab2020@gmail.com" title="Email" class="social-pill flex items-center justify-center w-9 h-9 border border-white/[0.08] rounded-[9px] text-muted2 font-syne text-[0.6rem] font-bold cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/8 hover:-translate-x-1 mb-2.5">✉</a>
+      <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275" target="_blank" title="LinkedIn" class="social-pill flex items-center justify-center w-9 h-9 border border-white/[0.08] rounded-[9px] text-muted2 font-syne text-[0.6rem] font-bold cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/8 hover:-translate-x-1 mb-2.5">in</a>
+      <a href="https://www.behance.net/slcommerce" target="_blank" title="Behance" class="social-pill flex items-center justify-center w-9 h-9 border border-white/[0.08] rounded-[9px] text-muted2 font-syne text-[0.6rem] font-bold cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/8 hover:-translate-x-1 mb-2.5">Be</a>
+      <a href="https://dribbble.com/chanuka-wasundara" target="_blank" title="Dribbble" class="social-pill flex items-center justify-center w-9 h-9 border border-white/[0.08] rounded-[9px] text-muted2 font-syne text-[0.6rem] font-bold cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/8 hover:-translate-x-1 mb-2.5">Dr</a>
+      <a href="https://www.figma.com/@chanuka4" target="_blank" title="Figma" class="social-pill flex items-center justify-center w-9 h-9 border border-white/[0.08] rounded-[9px] text-muted2 font-syne text-[0.6rem] font-bold cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/8 hover:-translate-x-1">Fi</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 font-syne text-[0.6rem] font-semibold tracking-[0.25em] uppercase text-muted animate-fade-up" style="animation-delay:1s">
+    <div class="w-5 h-8 border border-muted/40 rounded-full flex justify-center pt-1.5">
+      <div class="w-[3px] h-2 bg-accent rounded-full animate-scroll-dot"></div>
+    </div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══════════════════════════════ -->
+<div class="relative border-t border-b border-white/[0.06] bg-bg2 py-4 overflow-hidden">
+  <div class="flex animate-marquee whitespace-nowrap" id="marquee">
+    <div class="flex shrink-0 gap-0">
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Figma</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>UI/UX Design</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Wireframing</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Prototyping</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Usability Testing</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-red/60 shrink-0"></span>Android XML</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>HTML / CSS</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Bootstrap</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Java</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-red/60 shrink-0"></span>Manual QA</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>Claude AI</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Firebase</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Design Systems</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>GitHub</span>
+    </div>
+    <div class="flex shrink-0 gap-0" aria-hidden="true">
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Figma</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>UI/UX Design</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Wireframing</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Prototyping</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Usability Testing</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-red/60 shrink-0"></span>Android XML</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>HTML / CSS</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Bootstrap</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Java</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-red/60 shrink-0"></span>Manual QA</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-purple/60 shrink-0"></span>Claude AI</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-gold/60 shrink-0"></span>Firebase</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>Design Systems</span>
+      <span class="inline-flex items-center gap-3 px-8 font-syne text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-muted"><span class="w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0"></span>GitHub</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ════════════════════════════════ -->
+<section id="about" class="py-28 px-12 bg-bg2 relative overflow-hidden">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+
+    <!-- Photo card -->
+    <div class="reveal from-left relative">
+      <div class="relative max-w-sm">
+        <!-- Photo placeholder -->
+        <div class="w-full aspect-[4/5] bg-surface border border-white/[0.07] rounded-3xl flex items-center justify-center overflow-hidden relative">
+          <div class="accent-bar"></div>
+          <span class="font-display text-[8rem] text-accent/[0.06] select-none">CW</span>
+          <!-- Overlay grid -->
+          <div class="absolute inset-0 dots-bg opacity-30"></div>
+          <!-- Initials overlay -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="w-24 h-24 rounded-full bg-accent/10 border-2 border-accent/20 flex items-center justify-center mb-4">
+              <span class="font-display text-4xl text-accent">CW</span>
+            </div>
+            <span class="font-syne text-[0.72rem] font-bold tracking-[0.2em] uppercase text-muted2">Chanuka Wasundara</span>
+            <span class="font-syne text-[0.65rem] text-muted mt-1">UI/UX Designer · Sri Lanka</span>
+          </div>
+        </div>
+        <!-- Spinning rings -->
+        <div class="absolute -top-4 -left-4 w-20 h-20 border border-accent/15 rounded-full animate-spin-slow"></div>
+        <div class="absolute -bottom-6 right-4 w-14 h-14 border border-purple/20 rounded-full animate-spin-rev"></div>
+        <!-- Badge -->
+        <div class="absolute -bottom-4 -right-4 bg-surface border border-accent/20 rounded-2xl px-5 py-3 backdrop-blur">
+          <div class="font-display text-[1.8rem] text-accent leading-none">3+</div>
+          <div class="font-syne text-[0.65rem] text-muted mt-0.5">Years Active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="reveal">
+      <span class="block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">01 — Who I Am</span>
+      <h2 class="font-display leading-[0.92] mb-6" style="font-size:clamp(3rem,5vw,4.5rem)">
+        Creative<br><span class="stroke-text">Designer &</span><br>Problem Solver
+      </h2>
+      <p class="text-[1rem] leading-[1.85] text-text/60 mb-5">
+        I'm <span class="text-text/90 font-medium">Chanuka Wasundara</span>, a UI/UX Designer based in <span class="text-text/90 font-medium">Mawanella, Sri Lanka</span>. Detail-oriented with experience designing user-centered web and mobile applications through academic projects, freelance work, and self-initiated case studies.
+      </p>
+      <p class="text-[1rem] leading-[1.85] text-text/60 mb-8">
+        Strong expertise in wireframing, prototyping, usability testing, and responsive design with hands-on experience in Android XML UI development, frontend web technologies, and AI-assisted design workflows. From designing interfaces for <span class="text-text/90 font-medium">Dubai-based clients</span> to building Android apps and AI-assisted platforms, I thrive at the intersection of design and technology.
+      </p>
+
+      <!-- Contact info -->
+      <div class="flex flex-wrap gap-3 mb-6">
+        <a href="mailto:chanukab2020@gmail.com" class="inline-flex items-center gap-2 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2 font-syne text-[0.72rem] text-muted2 hover:border-accent hover:text-accent transition-all cursor-none">
+          ✉ chanukab2020@gmail.com
+        </a>
+        <a href="tel:+94766894371" class="inline-flex items-center gap-2 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2 font-syne text-[0.72rem] text-muted2 hover:border-accent hover:text-accent transition-all cursor-none">
+          📞 +94 766 894 371
+        </a>
+        <span class="inline-flex items-center gap-2 bg-white/[0.03] border border-white/[0.07] rounded-lg px-3 py-2 font-syne text-[0.72rem] text-muted2">
+          📍 Mawanella, Sri Lanka
+        </span>
+      </div>
+
+      <!-- Process grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-surface border border-white/[0.06] rounded-xl p-4 hover:border-accent/20 hover:-translate-y-1 transition-all">
+          <div class="font-syne text-[0.65rem] font-bold tracking-widest text-accent/60 mb-1.5">01</div>
+          <div class="font-syne text-[0.85rem] font-bold mb-1">Discover</div>
+          <div class="text-[0.75rem] text-muted2 leading-relaxed">User research & problem framing</div>
+        </div>
+        <div class="bg-surface border border-white/[0.06] rounded-xl p-4 hover:border-accent/20 hover:-translate-y-1 transition-all">
+          <div class="font-syne text-[0.65rem] font-bold tracking-widest text-accent/60 mb-1.5">02</div>
+          <div class="font-syne text-[0.85rem] font-bold mb-1">Define</div>
+          <div class="text-[0.75rem] text-muted2 leading-relaxed">Personas, flows & architecture</div>
+        </div>
+        <div class="bg-surface border border-white/[0.06] rounded-xl p-4 hover:border-accent/20 hover:-translate-y-1 transition-all">
+          <div class="font-syne text-[0.65rem] font-bold tracking-widest text-accent/60 mb-1.5">03</div>
+          <div class="font-syne text-[0.85rem] font-bold mb-1">Design</div>
+          <div class="text-[0.75rem] text-muted2 leading-relaxed">Hi-fi mockups & design systems</div>
+        </div>
+        <div class="bg-surface border border-white/[0.06] rounded-xl p-4 hover:border-accent/20 hover:-translate-y-1 transition-all">
+          <div class="font-syne text-[0.65rem] font-bold tracking-widest text-accent/60 mb-1.5">04</div>
+          <div class="font-syne text-[0.85rem] font-bold mb-1">Deliver</div>
+          <div class="text-[0.75rem] text-muted2 leading-relaxed">Prototypes, testing & handoff</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ═══════════════════════════════ -->
+<section id="skills" class="py-28 px-12 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">02 — Capabilities</span>
+      <h2 class="reveal font-display leading-[0.92]" style="font-size:clamp(2.8rem,5vw,4.5rem)">Skills & <span class="stroke-text">Tools</span></h2>
+      <p class="reveal text-[1rem] text-text/50 mt-3 max-w-lg leading-relaxed">A full toolkit spanning design, development, testing, and AI workflows.</p>
+    </div>
+
+    <!-- Panels -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal bg-surface border border-white/[0.06] rounded-2xl p-6 hover:-translate-y-1.5 hover:border-white/10 transition-all relative overflow-hidden group">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-xl mb-5">🎨</div>
+        <div class="font-syne text-[0.88rem] font-bold mb-4">UI/UX & Product Design</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Figma</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">User Research</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Wireframing</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Prototyping</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Usability Testing</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Design Systems</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Auto Layout</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Accessibility</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Responsive Design</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Typography</span>
+        </div>
+      </div>
+      <div class="reveal bg-surface border border-white/[0.06] rounded-2xl p-6 hover:-translate-y-1.5 hover:border-white/10 transition-all relative overflow-hidden group" style="animation-delay:.07s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-purple scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-xl mb-5">💻</div>
+        <div class="font-syne text-[0.88rem] font-bold mb-4">Programming & Development</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">HTML</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">CSS</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Java</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Java Swing</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Android XML</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">OOP</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Bootstrap</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">React Native</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">WordPress</span>
+        </div>
+      </div>
+      <div class="reveal bg-surface border border-white/[0.06] rounded-2xl p-6 hover:-translate-y-1.5 hover:border-white/10 transition-all relative overflow-hidden group" style="animation-delay:.14s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-red scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-xl mb-5">🔬</div>
+        <div class="font-syne text-[0.88rem] font-bold mb-4">QA & Testing</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Manual Testing</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Test Case Design</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Bug Reporting</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">SDLC</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">STLC</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Agile</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Defect Reporting</span>
+        </div>
+      </div>
+      <div class="reveal bg-surface border border-white/[0.06] rounded-2xl p-6 hover:-translate-y-1.5 hover:border-white/10 transition-all relative overflow-hidden group" style="animation-delay:.21s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-xl mb-5">🤖</div>
+        <div class="font-syne text-[0.88rem] font-bold mb-4">Tools, AI & Platforms</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Claude Code</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Cursor</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Google AI Studio</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Android Studio</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Firebase</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">GitHub</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">Canva</span>
+          <span class="font-syne text-[0.67rem] font-semibold bg-white/[0.04] border border-white/[0.06] rounded px-2.5 py-1 text-muted2 group-hover:text-text/70 transition-colors">MS Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ════════════════════════════ -->
+<section id="experience" class="py-28 px-12 bg-bg2 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">03 — Journey</span>
+      <h2 class="reveal font-display leading-[0.92]" style="font-size:clamp(2.8rem,5vw,4.5rem)">Work <span class="stroke-text">Experience</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-[1fr_1.5fr] gap-10 items-start">
+      <!-- List -->
+      <div class="flex flex-col gap-3" id="expList">
+        <div class="exp-item reveal active relative bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden" data-exp="0" style="position:relative">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2022 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">UI/UX Designer</div>
+          <div class="text-[0.78rem] text-muted2">Freelance · Dubai Travel + 20+ Case Studies</div>
+        </div>
+        <div class="exp-item reveal bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden relative" data-exp="1" style="animation-delay:.06s">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2022 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">Web Developer</div>
+          <div class="text-[0.78rem] text-muted2">Academic & Personal Projects</div>
+        </div>
+        <div class="exp-item reveal bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden relative" data-exp="2" style="animation-delay:.12s">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2024 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">Android UI Developer</div>
+          <div class="text-[0.78rem] text-muted2">Android Studio · Stage Pass App</div>
+        </div>
+        <div class="exp-item reveal bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden relative" data-exp="3" style="animation-delay:.18s">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2024 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">QA & Manual Tester</div>
+          <div class="text-[0.78rem] text-muted2">Academic Projects · Test Documentation</div>
+        </div>
+        <div class="exp-item reveal bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden relative" data-exp="4" style="animation-delay:.24s">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2024 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">AI-Powered Developer</div>
+          <div class="text-[0.78rem] text-muted2">AboutMe.lk · Claude Code · Cursor</div>
+        </div>
+        <div class="exp-item reveal bg-surface border border-white/[0.06] rounded-2xl p-5 cursor-none transition-all hover:border-accent/25 hover:bg-accent/[0.02] overflow-hidden relative" data-exp="5" style="animation-delay:.30s">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent scale-y-0 transition-transform origin-top duration-300 exp-bar rounded-r"></div>
+          <div class="w-2 h-2 rounded-full bg-muted/40 mb-3 exp-dot transition-all"></div>
+          <div class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-1">2024 – Present</div>
+          <div class="font-syne text-[0.92rem] font-bold mb-0.5">Digital Marketing Designer</div>
+          <div class="text-[0.78rem] text-muted2">Freelance · Canva Brand Design</div>
+        </div>
+      </div>
+
+      <!-- Detail panel -->
+      <div id="expDetail" class="reveal from-right bg-surface border border-accent/[0.12] rounded-3xl p-8 md:sticky top-28">
+        <h3 id="ed-role" class="font-syne text-[1.1rem] font-black mb-1">UI/UX Designer</h3>
+        <div id="ed-period" class="font-syne text-[0.68rem] font-bold tracking-[0.14em] uppercase text-accent mb-6">2022 – Present · Freelance</div>
+        <ul id="ed-list" class="flex flex-col gap-4">
+          <li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">Freelance UI/UX Designer for a Dubai-based travel website — designed responsive web & mobile interfaces using Figma</li>
+          <li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">Designed 20+ case study projects spanning mobile, web, and desktop with complete design systems</li>
+          <li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">Contributed as UI/UX Designer for university group projects and research project teams</li>
+          <li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">Created interactive Figma prototypes with animations for client presentations</li>
+          <li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">Applied accessibility principles and responsive design best practices throughout all deliverables</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══════════════════════════════ -->
+<section id="projects" class="py-28 px-12 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">04 — Portfolio</span>
+      <h2 class="reveal font-display leading-[0.92]" style="font-size:clamp(2.8rem,5vw,4.5rem)">Selected <span class="stroke-text">Projects</span></h2>
+      <p class="reveal text-[1rem] text-text/50 mt-3 max-w-lg leading-relaxed">Design, development, and testing work across multiple domains.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="reveal flex gap-2 flex-wrap mb-8" id="projFilters">
+      <button class="proj-filter font-syne text-[0.7rem] font-bold tracking-[0.1em] uppercase px-4 py-2 rounded-md border cursor-none transition-all border-accent bg-accent/8 text-accent" data-filter="all">All</button>
+      <button class="proj-filter font-syne text-[0.7rem] font-bold tracking-[0.1em] uppercase px-4 py-2 rounded-md border cursor-none transition-all border-white/[0.08] text-muted2 hover:border-accent hover:text-accent hover:bg-accent/6" data-filter="ux">UI/UX Design</button>
+      <button class="proj-filter font-syne text-[0.7rem] font-bold tracking-[0.1em] uppercase px-4 py-2 rounded-md border cursor-none transition-all border-white/[0.08] text-muted2 hover:border-accent hover:text-accent hover:bg-accent/6" data-filter="dev">Development</button>
+      <button class="proj-filter font-syne text-[0.7rem] font-bold tracking-[0.1em] uppercase px-4 py-2 rounded-md border cursor-none transition-all border-white/[0.08] text-muted2 hover:border-accent hover:text-accent hover:bg-accent/6" data-filter="android">Android</button>
+      <button class="proj-filter font-syne text-[0.7rem] font-bold tracking-[0.1em] uppercase px-4 py-2 rounded-md border cursor-none transition-all border-white/[0.08] text-muted2 hover:border-accent hover:text-accent hover:bg-accent/6" data-filter="qa">QA Testing</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid md:grid-cols-3 gap-5" id="projectsGrid">
+
+      <!-- Featured -->
+      <div class="proj-card reveal relative bg-surface border border-accent/[0.1] rounded-2xl p-6 md:col-span-2 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="background:linear-gradient(135deg,rgba(0,229,192,0.04),rgba(123,95,255,0.04))">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design · Featured</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">Go Taxi — Ride-Hailing App</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Mobile UI/UX design with a dark UI system, end-to-end booking flow, live tracking, payment integration, and animated Figma prototype. Complete user journey from onboarding to destination arrival.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5 flex-wrap">
+            <span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span>
+            <span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Prototyping</span>
+            <span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Dark UI</span>
+            <span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Animation</span>
+          </div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm transition-all hover:border-accent hover:text-accent shrink-0 ml-3 cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.07s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">Coffee Ordering App</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Modern mobile app UI/UX with a smooth ordering experience, interactive flows, and a warm, inviting visual design system.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Mobile UI</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.14s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">TeaZen — Organic Tea App</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Organic tea shopping app featuring a calming UI, complete cart flow, and interactive Figma prototype with elegant design language.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">E-Commerce UX</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.21s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">HealthTrack Dashboard</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Hospital management dashboard with analytics panel and integrated MedAI assistant for intelligent patient insights and healthcare workflows.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Dashboard</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">AI UI</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.28s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">GreenGrocer Marketplace</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Responsive web & mobile UI/UX for an organic marketplace with sustainable branding and a clean, natural shopping experience.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Responsive</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.35s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">HavenEdge Real Estate</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Modern real estate platform with smart property filters, verified listings UX, and complete property detail user flows.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">UX Flow</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="ux" style="animation-delay:.42s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-ux font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">✦ UI/UX Design</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">StyleBuddy Beauty App</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Beauty & styling platform concept with animated Figma prototype and complete user flows for a mobile-first experience.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Figma</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Animation</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="android" style="animation-delay:.49s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-android font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">◉ Android Dev</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">Stage Pass — Theater Booking</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Android app with real-time seat selection and smooth booking flow built with XML layouts and Firebase backend integration.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Android XML</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Firebase</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="dev" style="animation-delay:.56s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-dev font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">⚡ AI-Powered Dev</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">AboutMe.lk Portfolio</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Portfolio & selling platform built with HTML, CSS, Bootstrap, integrated with Claude AI for advanced interactivity and personalization.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">HTML/CSS</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Claude AI</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="dev" style="animation-delay:.63s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-dev font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">⚡ Dev · Group Project</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">Institute Management System</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">University group project with Java & MySQL. GUI development using Java Swing, database setup, and manual testing responsibilities.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Java</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">MySQL</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Java Swing</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal relative bg-surface border border-white/[0.06] rounded-2xl p-6 md:col-span-2 transition-all hover:-translate-y-2 hover:border-white/10 hover:shadow-[0_30px_60px_rgba(0,0,0,0.4)] overflow-hidden" data-cat="qa" style="animation-delay:.7s">
+        <div class="card-glow"></div>
+        <span class="inline-flex items-center gap-2 tag-qa font-syne text-[0.64rem] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded mb-4">⬡ QA Testing</span>
+        <h3 class="font-syne text-[1rem] font-black mb-2.5">QA Test Case Reports — Web & Mobile Apps</h3>
+        <p class="text-[0.82rem] leading-[1.7] text-text/55">Comprehensive manual testing documentation covering Login, Booking, Payments, Notifications, and App Stability modules with step-by-step module-wise defect reporting and detailed test case documents.</p>
+        <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[0.06]">
+          <div class="flex gap-1.5 flex-wrap"><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Manual Testing</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Bug Reports</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">Test Cases</span><span class="font-syne text-[0.65rem] font-semibold text-muted bg-white/[0.03] border border-white/[0.06] px-2 py-0.5 rounded">SDLC/STLC</span></div>
+          <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="w-8 h-8 border border-white/[0.08] rounded-[9px] flex items-center justify-center text-muted text-sm shrink-0 ml-2 transition-all hover:border-accent hover:text-accent cursor-none">→</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- See more -->
+    <div class="reveal flex justify-center mt-10">
+      <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275/details/projects/" target="_blank" class="group inline-flex items-center gap-3 border border-white/[0.08] text-muted2 font-syne font-bold text-[0.78rem] tracking-[0.1em] uppercase px-8 py-4 rounded-xl cursor-none transition-all hover:border-accent hover:text-accent hover:bg-accent/5 hover:-translate-y-0.5">
+        View All Projects on LinkedIn
+        <span class="transition-transform group-hover:translate-x-1">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ═════════════════════════════ -->
+<section id="education" class="py-28 px-12 bg-bg2 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-14">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">05 — Background</span>
+      <h2 class="reveal font-display leading-[0.92]" style="font-size:clamp(2.8rem,5vw,4.5rem)">Education & <span class="stroke-text">Certs</span></h2>
+    </div>
+
+    <div class="grid md:grid-cols-[1.2fr_1fr] gap-8 mb-12">
+      <!-- Degree -->
+      <div class="reveal relative bg-surface border border-white/[0.06] rounded-3xl p-8 overflow-hidden hover:border-accent/20 transition-colors">
+        <div class="accent-bar"></div>
+        <div class="w-14 h-14 rounded-2xl bg-accent/[0.08] border border-accent/[0.15] flex items-center justify-center text-2xl mb-6">🎓</div>
+        <h3 class="font-syne text-[1.1rem] font-black leading-snug mb-2">BSc (Hons) Full Stack<br>Software Engineering</h3>
+        <div class="font-syne text-[0.82rem] font-semibold text-accent mb-1">Birmingham City University, UK</div>
+        <div class="font-syne text-[0.75rem] text-muted">2022 – 2025</div>
+        <!-- Decorative -->
+        <div class="absolute -bottom-8 -right-8 w-32 h-32 border border-accent/[0.06] rounded-full"></div>
+        <div class="absolute -bottom-14 -right-14 w-48 h-48 border border-accent/[0.04] rounded-full"></div>
+      </div>
+
+      <!-- Certs + Languages -->
+      <div class="flex flex-col gap-3">
+        <div class="cert-card reveal bg-surface border border-white/[0.06] rounded-2xl p-5 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-accent/[0.08] border border-accent/[0.12] flex items-center justify-center text-xl shrink-0">🏆</div>
+          <div>
+            <div class="font-syne text-[0.85rem] font-bold mb-0.5">UI/UX Design Masterclass: Beginner to Pro</div>
+            <div class="text-[0.73rem] text-muted">Udemy · Certified</div>
+          </div>
+        </div>
+        <div class="cert-card reveal bg-surface border border-white/[0.06] rounded-2xl p-5 flex items-center gap-4" style="animation-delay:.08s">
+          <div class="w-11 h-11 rounded-xl bg-accent/[0.08] border border-accent/[0.12] flex items-center justify-center text-xl shrink-0">✦</div>
+          <div>
+            <div class="font-syne text-[0.85rem] font-bold mb-0.5">Figma Essential for UI/UX Design</div>
+            <div class="text-[0.73rem] text-muted">Udemy · Certified</div>
+          </div>
+        </div>
+        <div class="cert-card reveal bg-surface border border-white/[0.06] rounded-2xl p-5 flex items-center gap-4" style="animation-delay:.16s">
+          <div class="w-11 h-11 rounded-xl bg-accent/[0.08] border border-accent/[0.12] flex items-center justify-center text-xl shrink-0">🌐</div>
+          <div>
+            <div class="font-syne text-[0.85rem] font-bold mb-1.5">Languages</div>
+            <div class="flex gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.06] rounded-md px-2.5 py-1 font-syne text-[0.72rem] font-semibold text-muted2">🇬🇧 English</span>
+              <span class="inline-flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.06] rounded-md px-2.5 py-1 font-syne text-[0.72rem] font-semibold text-muted2">🇱🇰 Sinhala</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- References -->
+    <div class="mb-4">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-6">References</span>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="ref-card reveal bg-surface border border-white/[0.06] rounded-2xl p-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple/[0.1] border border-purple/[0.15] flex items-center justify-center text-xl shrink-0">👨‍🏫</div>
+            <div class="flex-1">
+              <div class="font-syne text-[0.95rem] font-black mb-1">Dr. Suneth Namal Karunarathna</div>
+              <div class="font-syne text-[0.72rem] font-bold text-accent mb-0.5">PhD (OULU) · Director LEARN / Senior Lecturer</div>
+              <div class="text-[0.72rem] text-muted2 mb-3">Department of Computer Engineering, University of Peradeniya</div>
+              <div class="flex flex-col gap-1.5">
+                <a href="mailto:namal@eng.pdn.ac.lk" class="inline-flex items-center gap-2 text-[0.72rem] text-muted2 hover:text-accent transition-colors cursor-none">
+                  <span class="text-accent">✉</span> namal@eng.pdn.ac.lk
+                </a>
+                <a href="tel:+94768321333" class="inline-flex items-center gap-2 text-[0.72rem] text-muted2 hover:text-accent transition-colors cursor-none">
+                  <span class="text-accent">📞</span> +94 76 832 1333
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ref-card reveal bg-surface border border-white/[0.06] rounded-2xl p-6" style="animation-delay:.1s">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/[0.1] border border-gold/[0.15] flex items-center justify-center text-xl shrink-0">👨‍🎓</div>
+            <div class="flex-1">
+              <div class="font-syne text-[0.95rem] font-black mb-1">Dr. Tharaka Sankalpa</div>
+              <div class="font-syne text-[0.72rem] font-bold text-accent mb-0.5">Head of Lecturers</div>
+              <div class="text-[0.72rem] text-muted2 mb-3">Java Institute for Advanced Technology</div>
+              <div class="flex flex-col gap-1.5">
+                <a href="tel:+94777767752" class="inline-flex items-center gap-2 text-[0.72rem] text-muted2 hover:text-accent transition-colors cursor-none">
+                  <span class="text-accent">📞</span> +94 777 767 752
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL / WORK PROFILES ════════════════ -->
+<section id="social" class="py-28 px-12 relative overflow-hidden">
+  <div class="orb w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(123,95,255,0.07),transparent_70%)] -top-24 -right-24"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="mb-14">
+      <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-3">06 — Find My Work</span>
+      <h2 class="reveal font-display leading-[0.92]" style="font-size:clamp(2.8rem,5vw,4.5rem)">Design <span class="stroke-text">Profiles</span></h2>
+      <p class="reveal text-[1rem] text-text/50 mt-3 max-w-xl leading-relaxed">All my projects, prototypes, design samples, and video previews are published across these platforms. Prototype links are included in each project description.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:0s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#0077b5] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#0077b5]/10 border border-[#0077b5]/20 flex items-center justify-center text-[#0077b5] font-display text-xl mb-4">in</div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">LinkedIn</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">Projects · Articles · Experience</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">All projects and articles I've done so far are here. Each project has prototype links in the description.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>chanuka-wasundara-39b3b3275</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+      <!-- Behance -->
+      <a href="https://www.behance.net/slcommerce" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:.07s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#1769ff] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#1769ff]/10 border border-[#1769ff]/20 flex items-center justify-center text-[#1769ff] font-display text-xl mb-4">Be</div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">Behance</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">UI/UX Case Studies</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">Complete UI/UX project case studies with design process, wireframes, and final prototypes.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>behance.net/slcommerce</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+      <!-- Dribbble -->
+      <a href="https://dribbble.com/chanuka-wasundara" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:.14s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#ea4c89] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#ea4c89]/10 border border-[#ea4c89]/20 flex items-center justify-center text-[#ea4c89] font-display text-xl mb-4">Dr</div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">Dribbble</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">UI/UX Design Samples</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">Visual design samples, UI shots, and design explorations from my UI/UX projects.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>dribbble.com/chanuka-wasundara</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+      <!-- Figma Community -->
+      <a href="https://www.figma.com/@chanuka4" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:.21s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#f24e1e] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f24e1e]/10 border border-[#f24e1e]/20 flex items-center justify-center text-[#f24e1e] font-display text-xl mb-4">Fi</div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">Figma Community</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">Figma Design Files</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">All UI/UX projects made using Figma are published here for community access and inspiration.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>figma.com/@chanuka4</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@figma_uiux" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:.28s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#ff0050] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#ff0050]/10 border border-[#ff0050]/20 flex items-center justify-center font-display text-xl mb-4">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff0050"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.22 8.22 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/></svg>
+        </div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">TikTok</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">Design Process Videos</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">UI/UX, Figma, and Canva design videos + mockup previews of prototype web and mobile apps.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>@figma_uiux</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+      <!-- YouTube -->
+      <a href="https://youtube.com/@chanukawasundara" target="_blank" class="platform-card reveal group relative bg-surface border border-white/[0.06] rounded-2xl p-6 cursor-none overflow-hidden block" style="animation-delay:.35s">
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-[#ff0000] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#ff0000]/10 border border-[#ff0000]/20 flex items-center justify-center font-display text-xl mb-4">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <div class="font-syne text-[1rem] font-black mb-1 group-hover:text-accent transition-colors">YouTube</div>
+        <div class="font-syne text-[0.68rem] font-semibold text-accent mb-3">Design Tutorials & Mockups</div>
+        <p class="text-[0.78rem] text-muted2 leading-relaxed">UI/UX and Canva project videos with mockup videos of prototype web and mobile applications.</p>
+        <div class="flex items-center gap-2 mt-4 font-syne text-[0.7rem] font-semibold text-muted group-hover:text-accent transition-colors">
+          <span>@chanukawasundara</span>
+          <span class="ml-auto">→</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════ -->
+<section id="contact" class="py-28 px-12 relative overflow-hidden bg-bg2">
+  <!-- Big bg text -->
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 font-display text-[18rem] leading-none text-white/[0.02] whitespace-nowrap select-none pointer-events-none" style="font-size:clamp(8rem,22vw,18rem)">CONTACT</div>
+
+  <div class="relative z-10 max-w-2xl mx-auto text-center">
+    <span class="reveal block font-syne text-[0.68rem] font-bold tracking-[0.3em] uppercase text-accent mb-6">07 — Say Hello</span>
+    <h2 class="reveal font-display leading-[0.9] mb-6" style="font-size:clamp(3.5rem,9vw,7rem)">
+      Let's <span class="text-accent">Work</span><br>Together
+    </h2>
+    <p class="reveal text-[1rem] leading-[1.8] text-text/55 mb-10">
+      Open to UI/UX design roles, entry-level QA positions, and exciting product collaborations.
+      Based in <span class="text-text/80">Mawanella, Sri Lanka</span> — available remotely worldwide.
+    </p>
+
+    <!-- Contact links -->
+    <div class="reveal contact-grid grid grid-cols-2 gap-3 mb-6">
+      <a href="mailto:chanukab2020@gmail.com" class="flex items-center gap-3 bg-surface border border-white/[0.06] rounded-2xl p-4 text-left cursor-none transition-all hover:border-accent hover:bg-accent/[0.04] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)] group">
+        <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-base shrink-0 group-hover:bg-accent/[0.1] group-hover:border-accent/20 transition-all">✉</div>
+        <div>
+          <div class="font-syne text-[0.78rem] font-semibold group-hover:text-accent transition-colors">chanukab2020@gmail.com</div>
+          <div class="text-[0.72rem] text-muted mt-0.5">Send an email</div>
+        </div>
+      </a>
+      <a href="tel:+94766894371" class="flex items-center gap-3 bg-surface border border-white/[0.06] rounded-2xl p-4 text-left cursor-none transition-all hover:border-accent hover:bg-accent/[0.04] hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.35)] group">
+        <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-base shrink-0 group-hover:bg-accent/[0.1] group-hover:border-accent/20 transition-all">📞</div>
+        <div>
+          <div class="font-syne text-[0.82rem] font-semibold group-hover:text-accent transition-colors">+94 766 894 371</div>
+          <div class="text-[0.72rem] text-muted mt-0.5">Call or WhatsApp</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Social row -->
+    <div class="reveal flex gap-3 justify-center flex-wrap">
+      <a href="https://www.linkedin.com/in/chanuka-wasundara-39b3b3275" target="_blank" title="LinkedIn" class="social-icon-btn cursor-none">in</a>
+      <a href="https://www.behance.net/slcommerce"   target="_blank" title="Behance"  class="social-icon-btn cursor-none">Be</a>
+      <a href="https://dribbble.com/chanuka-wasundara" target="_blank" title="Dribbble" class="social-icon-btn cursor-none">Dr</a>
+      <a href="https://www.figma.com/@chanuka4"      target="_blank" title="Figma"    class="social-icon-btn cursor-none">Fi</a>
+      <a href="https://www.tiktok.com/@figma_uiux"   target="_blank" title="TikTok"   class="social-icon-btn cursor-none">TT</a>
+      <a href="https://youtube.com/@chanukawasundara" target="_blank" title="YouTube"  class="social-icon-btn cursor-none">YT</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════ -->
+<footer class="px-12 py-6 border-t border-white/[0.06] bg-bg">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="font-display text-[1.4rem] tracking-widest text-accent">CW</div>
+    <p class="font-syne text-[0.73rem] text-muted text-center">© 2025 Chanuka Wasundara · UI/UX Designer & QA · Sri Lanka</p>
+    <div class="flex items-center gap-2 font-syne text-[0.7rem] text-muted2">
+      <div class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_#4ade80] animate-blink"></div>
+      Available for work
+    </div>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ══════════════════════════════ -->
+<script>
+/* ─ CURSOR ─ */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+});
+(function tickRing() {
+  rx += (mx-rx)*0.1; ry += (my-ry)*0.1;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(tickRing);
+})();
+document.querySelectorAll('a,button,.exp-item,.proj-card,.cert-card,.ref-card,.platform-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('hovered'); ring.classList.add('hovered'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('hovered'); ring.classList.remove('hovered'); });
+});
+
+/* ─ NAV SCROLL ─ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('bg-bg/85','backdrop-blur-xl','border-b','border-white/[0.06]','!py-4','shadow-[0_2px_30px_rgba(0,0,0,0.4)]');
+  } else {
+    navbar.classList.remove('bg-bg/85','backdrop-blur-xl','border-b','border-white/[0.06]','!py-4','shadow-[0_2px_30px_rgba(0,0,0,0.4)]');
+  }
+  // active link
+  document.querySelectorAll('section[id]').forEach(sec => {
+    const t = sec.getBoundingClientRect().top;
+    if (t <= 130 && t > -sec.offsetHeight / 2) {
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.nav === sec.id));
+    }
+  });
+}, { passive: true });
+
+/* ─ HAMBURGER ─ */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobile-menu');
+const lines = ham.querySelectorAll('.ham-line');
+ham.addEventListener('click', () => {
+  const open = mob.classList.toggle('flex');
+  mob.classList.toggle('hidden', !open);
+  lines[0].style.transform = open ? 'translateY(6.5px) rotate(45deg)' : '';
+  lines[1].style.opacity = open ? '0' : '1';
+  lines[2].style.transform = open ? 'translateY(-6.5px) rotate(-45deg)' : '';
+  lines[2].style.width = open ? '24px' : '';
+});
+function closeMob() {
+  mob.classList.add('hidden'); mob.classList.remove('flex');
+  lines.forEach(l => { l.style.transform=''; l.style.opacity='1'; l.style.width=''; });
+}
+
+/* ─ TYPEWRITER ─ */
+const roles = ['UI/UX Designer','Product Designer','Frontend Developer','Android UI Developer','QA Tester','Figma Expert'];
+let rIdx=0, cIdx=0, del=false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const r = roles[rIdx];
+  if (!del) { tw.textContent = r.slice(0,++cIdx); if(cIdx===r.length){del=true;setTimeout(type,1600);return;} }
+  else      { tw.textContent = r.slice(0,--cIdx); if(cIdx===0){del=false;rIdx=(rIdx+1)%roles.length;setTimeout(type,300);return;} }
+  setTimeout(type, del?45:80);
+}
+type();
+
+/* ─ COUNTER ANIMATION ─ */
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    let cur = 0, step = target / 45;
+    const t = setInterval(() => {
+      cur = Math.min(cur+step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 28);
+    countObs.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+/* ─ SCROLL REVEAL ─ */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), 60); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+  el.style.transitionDelay = (siblings.indexOf(el) * 0.07) + 's';
+  revObs.observe(el);
+});
+
+/* ─ EXPERIENCE TABS ─ */
+const expData = [
+  { role:'UI/UX Designer', period:'2022 – Present · Freelance', points:[
+    'Freelance UI/UX Designer for a Dubai-based travel website — designed responsive web & mobile interfaces using Figma',
+    'Designed 20+ UI/UX case study projects for mobile, web, and desktop applications using Figma',
+    'Contributed as UI/UX Designer for university group and research project teams, focusing on user interface and experience design',
+    'Created interactive Figma prototypes with animations for client presentations and usability sessions',
+    'Applied accessibility principles and responsive design best practices throughout all deliverables',
+  ]},
+  { role:'Web Developer', period:'2022 – Present · Academic & Personal', points:[
+    'Built individual and team-based web projects using HTML, CSS, Bootstrap, React Native, Java, and Java Swing',
+    'Developed the AboutMe.lk portfolio selling platform with HTML, CSS, Bootstrap, and Claude AI integration',
+    'Collaborated on university frontend architecture and UI for group web development projects',
+    'Implemented responsive layouts ensuring cross-device compatibility across all projects',
+  ]},
+  { role:'Android UI Developer', period:'2024 – Present · Android Studio', points:[
+    'Developed Android UI applications using Android Studio, including Stage Pass — an online theater booking app',
+    'Built Android UI using XML layouts in Android Studio with Firebase backend integration',
+    'Designed smooth booking flow from seat selection through to payment confirmation',
+    'Completed additional Android UI case study projects exploring different interaction patterns',
+  ]},
+  { role:'QA & Manual Tester', period:'2024 – Present · Academic', points:[
+    'Participated in individual and group projects for Software Testing, Quality Assurance, and Maintenance',
+    'Performed manual testing, test case design, and defect reporting with understanding of SDLC, STLC, and Agile practices',
+    'Completed QA case studies focused on manual testing with detailed test case and test report documents',
+    'Tested Login, Booking, Payments, Notifications, and App Stability modules with step-by-step module-wise documentation',
+  ]},
+  { role:'AI-Powered Developer', period:'2024 – Present · Freelance', points:[
+    'Developed web and desktop application case study projects using AI-assisted tools such as Claude Code, Cursor, and Google AI Studio',
+    'Built the AboutMe.lk portfolio selling website with advanced interactivity and personalization using AI workflows',
+    'Explored prompt-driven UI generation workflows to accelerate design-to-code pipelines',
+    'Integrated AI tools into development workflows for rapid prototyping and iteration',
+  ]},
+  { role:'Digital Marketing Designer', period:'2024 – Present · Freelance', points:[
+    'Completed freelance projects creating Canva-based designs for brand promotion for multiple organizations',
+    'Designed social media posts, banners, and brand promotion materials maintaining brand consistency',
+    'Delivered time-bound marketing campaigns with visual cohesion and client guideline adherence',
+  ]},
+];
+
+const edRole = document.getElementById('ed-role');
+const edPeriod = document.getElementById('ed-period');
+const edList = document.getElementById('ed-list');
+
+function setExp(idx) {
+  const d = expData[idx];
+  edRole.textContent = d.role;
+  edPeriod.textContent = d.period;
+  edList.innerHTML = d.points.map(p =>
+    `<li class="text-[0.87rem] leading-[1.72] text-text/70 pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-accent before:text-[0.75rem] before:top-[3px]">${p}</li>`
+  ).join('');
+  document.querySelectorAll('.exp-item').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+    el.querySelector('.exp-bar').style.transform = i===idx ? 'scaleY(1)' : 'scaleY(0)';
+    el.querySelector('.exp-dot').style.background = i===idx ? '#00e5c0' : '';
+    el.querySelector('.exp-dot').style.boxShadow = i===idx ? '0 0 10px #00e5c0' : '';
+  });
+}
+// init first
+document.querySelectorAll('.exp-item').forEach((el, i) => {
+  const bar = el.querySelector('.exp-bar');
+  bar.style.position = 'absolute'; bar.style.left='0'; bar.style.top='0'; bar.style.bottom='0';
+  bar.style.width='3px'; bar.style.background='#00e5c0'; bar.style.transform='scaleY(0)';
+  bar.style.transformOrigin='top'; bar.style.transition='transform 0.3s'; bar.style.borderRadius='0 2px 2px 0';
+  if (i===0) { bar.style.transform='scaleY(1)'; el.querySelector('.exp-dot').style.background='#00e5c0'; el.querySelector('.exp-dot').style.boxShadow='0 0 10px #00e5c0'; }
+  el.addEventListener('click', () => setExp(i));
+});
+
+/* ─ PROJECT FILTER ─ */
+document.querySelectorAll('.proj-filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.proj-filter').forEach(b => {
+      b.classList.remove('border-accent','bg-accent/8','text-accent');
+      b.classList.add('border-white/[0.08]','text-muted2');
+    });
+    btn.classList.add('border-accent','bg-accent/8','text-accent');
+    btn.classList.remove('border-white/[0.08]','text-muted2');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+    });
+  });
+});
+
+/* ─ CARD MOUSE GLOW ─ */
+document.querySelectorAll('.proj-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  });
+});
+</script>
+</body>
+</html>
